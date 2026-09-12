@@ -2,12 +2,14 @@
 // Section: Start the shared project session
 require_once 'includes/session.php';
 
-// Section: Include database connection
+// Section: Include database connection and security helper
 require_once 'config/db.php';
+require_once 'includes/security_helper.php';
 
 // Section: Initialize login state
 $errors = [];
 $email = strtolower(trim($_POST['email'] ?? ''));
+$clientIp = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 
 // Section: Handle login form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -23,24 +25,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Password is required.';
     }
 
-    // Section: Find active user account
+    // Section: Check 3-minute lockout status for this IP & email
+    if (empty($errors)) {
+        $lockoutStatus = checkLoginLockout($pdo, $clientIp, $email);
+        if ($lockoutStatus['is_locked']) {
+            $mins = $lockoutStatus['remaining_minutes'];
+            $secs = $lockoutStatus['remaining_seconds'];
+            $errors[] = "Too many failed login attempts (3/3). This account has been timed out for 3 minutes for security. Please try again in {$mins} minute(s) ({$secs}s).";
+        }
+    }
+
+    // Section: Find user account and verify credentials
     if (empty($errors)) {
         $userQuery = $pdo->prepare(
-            'SELECT id, full_name, email, password, role
+            'SELECT id, full_name, email, password, role, status
              FROM users
-             WHERE email = :email AND status = :status
+             WHERE email = :email
              LIMIT 1'
         );
-        $userQuery->execute([
-            'email' => $email,
-            'status' => 'active'
-        ]);
+        $userQuery->execute(['email' => $email]);
         $user = $userQuery->fetch();
 
-        // Section: Verify password without exposing account details
-        if (!$user || !password_verify($password, $user['password'])) {
-            $errors[] = 'Email or password is incorrect.';
+        // Check password and active status
+        if (!$user || $user['status'] !== 'active' || !password_verify($password, $user['password'])) {
+            $roleAttempted = $user['role'] ?? 'staff';
+            $attemptResult = recordFailedAttempt($pdo, $clientIp, $email, $roleAttempted);
+
+            if ($attemptResult['is_locked']) {
+                $errors[] = "Too many failed login attempts (3/3). This account has been timed out for 3 minutes. The administrator has been notified.";
+            } else {
+                $remaining = $attemptResult['remaining_attempts'];
+                $errors[] = "Email or password is incorrect. ({$remaining} " . ($remaining === 1 ? 'attempt' : 'attempts') . " remaining before a 3-minute lockout).";
+            }
         } else {
+            // Section: Successful login - clear failed attempts
+            clearLoginAttempts($pdo, $clientIp, $email);
+
             // Section: Prevent session fixation
             session_regenerate_id(true);
 
@@ -80,6 +100,7 @@ require_once 'includes/navbar.php';
                 <h1>Login to manage your stay.</h1>
                 <p>Customers can manage bookings, while hotel staff can manage rooms and reservations.</p>
                 <div class="auth-benefit"><i class="fa-solid fa-lock"></i><span>Your password is stored securely.</span></div>
+                <div class="auth-benefit"><i class="fa-solid fa-shield-halved"></i><span>Account lockout protection active (3 attempts / 3 min timeout).</span></div>
                 <div class="auth-benefit"><i class="fa-solid fa-user-shield"></i><span>Each role has its own protected area.</span></div>
             </div>
 
@@ -117,7 +138,7 @@ require_once 'includes/navbar.php';
                 <?php if (!empty($errors)): ?>
                     <div class="form-alert error-alert">
                         <?php foreach ($errors as $error): ?>
-                            <p><?= htmlspecialchars($error) ?></p>
+                            <p><i class="fa-solid fa-triangle-exclamation"></i> <?= htmlspecialchars($error) ?></p>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>

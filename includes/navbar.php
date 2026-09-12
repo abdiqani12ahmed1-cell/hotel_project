@@ -11,6 +11,22 @@ if ($userRole === 'admin') {
 } elseif ($userRole === 'staff') {
     $dashboardLink = $basePath . 'staff/dashboard.php';
 }
+
+// Section: Fetch pending bookings count for staff/admin nav badge
+$navPendingCount = 0;
+if ($isLoggedIn && in_array($userRole, ['admin', 'staff'], true)) {
+    if (!isset($pdo)) {
+        @require_once __DIR__ . '/../config/db.php';
+    }
+    if (isset($pdo)) {
+        try {
+            $navPendingQuery = $pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'Pending'");
+            $navPendingCount = (int) $navPendingQuery->fetchColumn();
+        } catch (Exception $e) {
+            $navPendingCount = 0;
+        }
+    }
+}
 ?>
 
 <!-- Section: Main navigation -->
@@ -43,7 +59,13 @@ if ($userRole === 'admin') {
         <!-- Actions: Authentication links -->
         <div class="nav-actions">
             <?php if ($isLoggedIn): ?>
-                <a href="<?= htmlspecialchars($dashboardLink) ?>" class="btn btn-outline nav-login"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+                <a href="<?= htmlspecialchars($dashboardLink) ?>" class="btn btn-outline nav-login">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                    <?php if ($navPendingCount > 0): ?>
+                        <span class="nav-notification-badge" title="<?= $navPendingCount ?> new pending bookings"><?= $navPendingCount ?></span>
+                    <?php endif; ?>
+                </a>
                 <a href="<?= htmlspecialchars($basePath) ?>logout.php" class="btn btn-primary nav-register"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
             <?php else: ?>
                 <a href="<?= htmlspecialchars($basePath) ?>login.php" class="btn btn-outline nav-login"><i class="fa-regular fa-user"></i><span>Login</span></a>

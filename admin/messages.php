@@ -34,7 +34,7 @@ foreach ($messages as $item) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Messages | Ocean View Hotel</title>
+    <title>Contact Messages | Ocean View Hotel</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -42,8 +42,24 @@ foreach ($messages as $item) {
     <main class="dashboard-page section-padding">
         <div class="container dashboard-shell">
             <div class="dashboard-topbar">
-                <div><span class="section-label"><?= htmlspecialchars($areaLabel) ?></span><h1>Contact Messages<?php if ($newCount > 0): ?> <span class="status-badge status-pending"><?= $newCount ?> New</span><?php endif; ?></h1></div>
-                <div class="dashboard-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i></button><a href="<?= htmlspecialchars($dashboardLink) ?>" class="btn btn-outline">Dashboard</a><a href="../logout.php" class="btn btn-outline">Logout</a></div>
+                <div>
+                    <span class="section-label"><?= htmlspecialchars($areaLabel) ?></span>
+                    <h1>
+                        Contact Messages
+                        <?php if ($newCount > 0): ?>
+                            <span class="heading-badge" style="background: var(--gold-dark);" title="<?= $newCount ?> unread messages">
+                                <i class="fa-solid fa-envelope"></i> <?= $newCount ?> New
+                            </span>
+                        <?php endif; ?>
+                    </h1>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <a href="<?= htmlspecialchars($dashboardLink) ?>" class="btn btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                    <a href="../logout.php" class="btn btn-outline">Logout <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
             </div>
 
             <?php if (empty($messages)): ?>
@@ -56,11 +72,16 @@ foreach ($messages as $item) {
                 <div class="booking-table-wrap">
                     <table class="data-table">
                         <thead>
-                            <tr><th>From</th><th>Subject &amp; Message</th><th>Received</th><th>Status</th><th>Action</th></tr>
+                            <tr>
+                                <th>From</th>
+                                <th>Subject &amp; Message</th>
+                                <th>Received</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($messages as $item):
-                                // Section: Build a pre-filled reply email (opens the user's own mail app)
                                 $replySubject = 'Re: ' . $item['subject'];
                                 $replyBody = "Hi " . $item['full_name'] . ",\n\n"
                                     . "Thank you for contacting Ocean View Hotel.\n\n"
@@ -69,21 +90,35 @@ foreach ($messages as $item) {
                                     . '?subject=' . rawurlencode($replySubject)
                                     . '&body=' . rawurlencode($replyBody);
                             ?>
-                                <tr>
-<td>
+                                <tr <?= $item['status'] === 'New' ? 'style="background: rgba(201, 154, 74, 0.05); font-weight: 500;"' : '' ?>>
+                                    <td>
                                         <strong><?= htmlspecialchars($item['full_name']) ?></strong><br>
-                                        <a href="mailto:<?= htmlspecialchars($item['email']) ?>"><small><?= htmlspecialchars($item['email']) ?></small></a>
+                                        <a href="mailto:<?= htmlspecialchars($item['email']) ?>" style="font-size: 0.84rem; color: var(--gold-dark);">
+                                            <i class="fa-solid fa-envelope"></i> <?= htmlspecialchars($item['email']) ?>
+                                        </a>
+                                    </td>
+                                    <td style="max-width: 420px;">
+                                        <strong style="font-size: 0.95rem; color: var(--navy); display: block; margin-bottom: 4px;">
+                                            <?= htmlspecialchars($item['subject']) ?>
+                                        </strong>
+                                        <div style="font-size: 0.88rem; line-height: 1.45; color: var(--dark-text);">
+                                            <?= nl2br(htmlspecialchars($item['message'])) ?>
+                                        </div>
                                     </td>
                                     <td>
-                                        <strong><?= htmlspecialchars($item['subject']) ?></strong><br>
-                                        <small><?= htmlspecialchars(mb_strimwidth($item['message'], 0, 140, '...')) ?></small>
+                                        <small style="font-size: 0.8rem;"><?= htmlspecialchars(date('Y-m-d H:i', strtotime($item['created_at']))) ?></small>
                                     </td>
-                                    <td><?= htmlspecialchars(date('Y-m-d H:i', strtotime($item['created_at']))) ?></td>
-                                    <td><span class="status-badge status-<?= strtolower(htmlspecialchars($item['status'])) ?>"><?= htmlspecialchars($item['status']) ?></span></td>
                                     <td>
-                                        <div class="inline-form">
-                                            <a href="<?= $mailtoLink ?>" class="btn btn-small btn-primary" title="Opens your email app with a pre-filled reply">Reply <i class="fa-solid fa-reply"></i></a>
-                                            <form action="messages.php" method="POST" class="inline-form">
+                                        <span class="status-badge status-<?= strtolower(htmlspecialchars($item['status'])) ?>">
+                                            <?= htmlspecialchars($item['status']) ?>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons-wrap">
+                                            <a href="<?= $mailtoLink ?>" class="btn btn-small btn-primary" title="Opens email client with pre-filled reply">
+                                                <i class="fa-solid fa-reply"></i> Reply
+                                            </a>
+                                            <form action="messages.php" method="POST" class="inline-form" style="margin: 0;">
                                                 <input type="hidden" name="message_id" value="<?= (int) $item['id'] ?>">
                                                 <select name="status">
                                                     <option value="New" <?= $item['status'] === 'New' ? 'selected' : '' ?>>New</option>
@@ -99,7 +134,7 @@ foreach ($messages as $item) {
                         </tbody>
                     </table>
                 </div>
-                <p class="form-note">"Reply" opens your own email app (Outlook, Gmail, etc.) with the guest's address, subject and a starting message already filled in — send it from there like any normal email.</p>
+                <p class="form-note" style="margin-top: 15px;">"Reply" opens your mail application with the guest's address, subject, and quote ready to send.</p>
             <?php endif; ?>
         </div>
     </main>
