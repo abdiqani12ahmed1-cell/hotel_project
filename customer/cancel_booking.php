@@ -5,6 +5,8 @@ require_once '../includes/role_check.php';
 require_once '../config/db.php';
 requireRole(['customer']);
 
+$activePage = 'cancel_booking';
+
 // Section: Validate booking request
 $bookingId = filter_input(INPUT_POST, 'booking_id', FILTER_VALIDATE_INT);
 

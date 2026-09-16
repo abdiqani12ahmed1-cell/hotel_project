@@ -4,6 +4,8 @@ require_once '../includes/role_check.php';
 require_once '../config/db.php';
 requireRole(['admin', 'staff']);
 
+$activePage = 'payments';
+
 $errors = [];
 $message = '';
 
@@ -117,17 +119,23 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
 </style>
 </head>
 <body class="role-staff">
-<main class="dashboard-page section-padding">
-<div class="container dashboard-shell">
-
-<div class="dashboard-topbar">
-  <div><span class="section-label">Staff Area</span><h1>Payments</h1></div>
-  <div class="dashboard-actions">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i></button>
-    <a href="dashboard.php" class="btn btn-outline">Dashboard</a>
-    <a href="../logout.php" class="btn btn-outline">Logout</a>
-  </div>
-</div>
+    <div class="dashboard-layout">
+        <?php require_once '../includes/sidebar.php'; ?>
+        <div class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="dashboard-topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <div class="dashboard-title-wrap">
+                        <span class="section-label">Staff Area</span>
+                        <h1>Payments</h1>
+                    </div>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i></button>
+                    <a href="../logout.php" class="btn btn-outline">Logout <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
+            </header>
+            <main class="dashboard-content">
 
 <?php if ($message !== ''): ?><div class="form-alert success-alert"><p><?= htmlspecialchars($message) ?></p></div><?php endif; ?>
 <?php if (!empty($errors)): ?><div class="form-alert error-alert"><?php foreach ($errors as $e): ?><p><?= htmlspecialchars($e) ?></p><?php endforeach; ?></div><?php endif; ?>
@@ -186,7 +194,7 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
       <?php foreach ($bookingOptions as $opt):
         $or=(float)$opt['total_amount'];$oe=(float)$opt['extras_total'];$ot=$or+$oe;$op=(float)$opt['total_paid'];$oR=max(0,$ot-$op);$ofp=($oR<=0&&$op>0);
       ?>
-      <option value="<?= (int)$opt['id'] ?>" data-room="<?= number_format($or,2,'.','')?>" data-extras="<?= number_format($oe,2,'.','')?>" data-total="<?= number_format($ot,2,'.','')?>" data-paid="<?= number_format($op,2,'.','')?>" data-remaining="<?= number_format($oR,2,'.','')?>" <?= $ofp?'disabled':'' ?>>
+      <option value="<?= (int)$opt['id'] ?>" data-room="<?= number_format($or,2,'.','')  ?>" data-extras="<?= number_format($oe,2,'.','') ?>" data-total="<?= number_format($ot,2,'.','') ?>" data-paid="<?= number_format($op,2,'.','') ?>" data-remaining="<?= number_format($oR,2,'.','') ?>" <?= $ofp?'disabled':'' ?>>
         <?= htmlspecialchars($opt['booking_code']) ?> &mdash; <?= htmlspecialchars($opt['full_name']) ?>
         <?php if($ofp):?>(Fully Paid)<?php elseif($op>0):?>(Due: $<?= number_format($oR,2)?>)<?php else:?>(Total: $<?= number_format($ot,2)?>)<?php endif;?>
       </option>
@@ -245,8 +253,10 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
   <?php endif; ?>
 </div>
 </div>
-</div>
-</main>
+
+            </main>
+        </div>
+    </div>
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -268,5 +278,5 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(sel) sel.addEventListener('change',upd);
 });
 </script>
-<script src="../assets/js/script.js"></script>
+    <script src="../assets/js/script.js"></script>
 </body></html>

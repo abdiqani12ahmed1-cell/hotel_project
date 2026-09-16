@@ -117,11 +117,14 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
 </style>
 </head>
 <body class="role-admin">
-<main class="dashboard-page section-padding">
+<div class="dashboard-layout">
+<?php $activePage = 'payments'; require_once '../includes/sidebar.php'; ?>
+<div class="dashboard-main">
+<main class="dashboard-content">
 <div class="container dashboard-shell">
 
 <div class="dashboard-topbar">
-  <div><span class="section-label">Admin Area</span><h1>Payments</h1></div>
+  <div class="dashboard-topbar-left"><button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar"><i class="fa-solid fa-bars"></i></button><div class="dashboard-title-wrap"><span class="section-label">Admin Area</span><h1>Payments</h1></div></div>
   <div class="dashboard-actions">
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i></button>
     <a href="dashboard.php" class="btn btn-outline">Dashboard</a>
@@ -247,6 +250,8 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
 </div>
 </div>
 </main>
+</div>
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{

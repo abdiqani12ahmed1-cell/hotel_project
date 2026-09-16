@@ -104,10 +104,15 @@ $checkoutsDueCount = count($checkoutsDueList);
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body class="role-admin">
-    <main class="dashboard-page section-padding">
-        <div class="container dashboard-shell">
-            <div class="dashboard-topbar">
-                <div>
+    <div class="dashboard-layout">
+        <?php require_once '../includes/sidebar.php'; ?>
+        <div class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="dashboard-topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="dashboard-title-wrap">
                     <span class="section-label">Admin Area</span>
                     <h1>
                         Manage Bookings
@@ -122,6 +127,7 @@ $checkoutsDueCount = count($checkoutsDueList);
                             </span>
                         <?php endif; ?>
                     </h1>
+                    </div>
                 </div>
                 <div class="dashboard-actions">
                     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -131,7 +137,9 @@ $checkoutsDueCount = count($checkoutsDueList);
                     <a href="dashboard.php" class="btn btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
                     <a href="../logout.php" class="btn btn-outline">Logout <i class="fa-solid fa-right-from-bracket"></i></a>
                 </div>
-            </div>
+            </header>
+
+            <main class="dashboard-content">
 
             <?php if ($message !== ''): ?>
                 <div class="form-alert success-alert">
@@ -255,8 +263,9 @@ $checkoutsDueCount = count($checkoutsDueList);
                     </tbody>
                 </table>
             </div>
+            </main>
         </div>
-    </main>
+    </div>
     <script src="../assets/js/script.js"></script>
 </body>
 </html>

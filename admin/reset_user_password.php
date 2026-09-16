@@ -69,10 +69,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body class="role-admin">
+    <div class="dashboard-layout">
+        <?php $activePage = 'reset_user_password'; require_once '../includes/sidebar.php'; ?>
+        <div class="dashboard-main">
     <main class="dashboard-page section-padding">
         <div class="container auth-card">
             <div class="dashboard-topbar">
-                <div><span class="section-label">Admin Area</span><h1>Reset Password</h1></div>
+                <div class="dashboard-topbar-left"><button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar"><i class="fa-solid fa-bars"></i></button><div class="dashboard-title-wrap"><span class="section-label">Admin Area</span><h1>Reset Password</h1></div></div>
                 <div class="dashboard-actions">
                     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
                         <i class="fa-solid fa-moon"></i>
@@ -109,6 +112,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="password-strength-hint">Share the new password with <?= htmlspecialchars($targetUser['full_name']) ?> through a secure channel. They can change it again from their own account later.</p>
         </div>
     </main>
+        </div>
+    </div>
     <script src="../assets/js/script.js"></script>
 </body>
 </html>

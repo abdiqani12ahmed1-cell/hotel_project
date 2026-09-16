@@ -117,12 +117,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body class="role-admin">
+    <div class="dashboard-layout">
+        <?php $activePage = 'edit_staff'; require_once '../includes/sidebar.php'; ?>
+        <div class="dashboard-main">
     <main class="dashboard-page section-padding">
         <div class="container auth-card">
             <div class="dashboard-topbar">
-                <div>
+                <div class="dashboard-topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <div class="dashboard-title-wrap">
                     <span class="section-label">Admin Area</span>
                     <h1>Edit Staff Member</h1>
+                    </div>
                 </div>
                 <div class="dashboard-actions">
                     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -196,6 +202,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
         </div>
     </main>
+        </div>
+    </div>
     <script src="../assets/js/script.js"></script>
 </body>
 </html>

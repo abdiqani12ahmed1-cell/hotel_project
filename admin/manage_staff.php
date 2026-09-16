@@ -85,12 +85,18 @@ foreach ($staff as $m) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body class="role-admin">
-    <main class="dashboard-page section-padding">
+    <div class="dashboard-layout">
+        <?php $activePage = 'manage_staff'; require_once '../includes/sidebar.php'; ?>
+        <div class="dashboard-main">
+    <main class="dashboard-content">
         <div class="container dashboard-shell">
             <div class="dashboard-topbar">
-                <div>
+                <div class="dashboard-topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <div class="dashboard-title-wrap">
                     <span class="section-label">Admin Area</span>
                     <h1>Manage Staff</h1>
+                    </div>
                 </div>
                 <div class="dashboard-actions">
                     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -243,6 +249,8 @@ foreach ($staff as $m) {
             </div>
         </div>
     </main>
+        </div>
+    </div>
     <script src="../assets/js/script.js"></script>
 </body>
 </html>

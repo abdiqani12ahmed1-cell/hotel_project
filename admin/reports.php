@@ -62,7 +62,9 @@ for ($i = 5; $i >= 0; $i--) {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Reports | Ocean View Hotel</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="../assets/js/chart.umd.min.js"></script>
 </head>
-<body class="role-admin"><main class="dashboard-page section-padding"><div class="container dashboard-shell"><div class="dashboard-topbar"><div><span class="section-label">Admin Area</span><h1>Hotel Reports</h1></div><div class="dashboard-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i></button><a href="dashboard.php" class="btn btn-outline">Dashboard</a><a href="../logout.php" class="btn btn-outline">Logout</a></div></div><div class="report-grid"><div class="report-card"><i class="fa-solid fa-users"></i><span>Customers</span><strong><?= $customerCount ?></strong></div><div class="report-card"><i class="fa-solid fa-bed"></i><span>Total Rooms</span><strong><?= $roomCount ?></strong></div><div class="report-card"><i class="fa-solid fa-calendar-check"></i><span>Total Bookings</span><strong><?= $bookingCount ?></strong></div><div class="report-card"><i class="fa-solid fa-circle-check"></i><span>Confirmed</span><strong><?= $confirmedCount ?></strong></div><div class="report-card"><i class="fa-solid fa-money-bill-wave"></i><span>Revenue</span><strong>$<?= number_format($revenue, 2) ?></strong></div><div class="report-card"><i class="fa-solid fa-wallet"></i><span>Pending Balance</span><strong>$<?= number_format($pendingBalance, 2) ?></strong></div></div>
+<body class="role-admin"><div class="dashboard-layout">
+<?php $activePage = 'reports'; require_once '../includes/sidebar.php'; ?>
+<div class="dashboard-main"><header class="dashboard-topbar"><div class="dashboard-topbar-left"><button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar"><i class="fa-solid fa-bars"></i></button><div class="dashboard-title-wrap"><span class="section-label">Admin Area</span><h1>Hotel Reports</h1></div></div><div class="dashboard-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i></button><a href="../logout.php" class="btn btn-outline">Logout</a></div></header><main class="dashboard-content"><div class="report-grid"><div class="report-card"><i class="fa-solid fa-users"></i><span>Customers</span><strong><?= $customerCount ?></strong></div><div class="report-card"><i class="fa-solid fa-bed"></i><span>Total Rooms</span><strong><?= $roomCount ?></strong></div><div class="report-card"><i class="fa-solid fa-calendar-check"></i><span>Total Bookings</span><strong><?= $bookingCount ?></strong></div><div class="report-card"><i class="fa-solid fa-circle-check"></i><span>Confirmed</span><strong><?= $confirmedCount ?></strong></div><div class="report-card"><i class="fa-solid fa-money-bill-wave"></i><span>Revenue</span><strong>$<?= number_format($revenue, 2) ?></strong></div><div class="report-card"><i class="fa-solid fa-wallet"></i><span>Pending Balance</span><strong>$<?= number_format($pendingBalance, 2) ?></strong></div></div>
 
 <div class="chart-grid">
     <div class="chart-card chart-card-wide">
@@ -80,8 +82,7 @@ for ($i = 5; $i >= 0; $i--) {
         <p class="chart-note">Total amount paid, grouped by room type.</p>
         <div class="chart-canvas-wrap"><canvas id="revenueChart"></canvas></div>
     </div>
-</div>
-</div></main>
+</div></main></div></div>
 
 <script>
 // Section: Render charts with theme awareness

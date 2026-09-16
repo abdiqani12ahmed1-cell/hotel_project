@@ -39,10 +39,15 @@ foreach ($messages as $item) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body class="<?= htmlspecialchars($bodyRoleClass) ?>">
-    <main class="dashboard-page section-padding">
-        <div class="container dashboard-shell">
-            <div class="dashboard-topbar">
-                <div>
+    <div class="dashboard-layout">
+        <?php require_once '../includes/sidebar.php'; ?>
+        <div class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="dashboard-topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" aria-label="Open navigation sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="dashboard-title-wrap">
                     <span class="section-label"><?= htmlspecialchars($areaLabel) ?></span>
                     <h1>
                         Contact Messages
@@ -52,6 +57,7 @@ foreach ($messages as $item) {
                             </span>
                         <?php endif; ?>
                     </h1>
+                    </div>
                 </div>
                 <div class="dashboard-actions">
                     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -60,7 +66,9 @@ foreach ($messages as $item) {
                     <a href="<?= htmlspecialchars($dashboardLink) ?>" class="btn btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
                     <a href="../logout.php" class="btn btn-outline">Logout <i class="fa-solid fa-right-from-bracket"></i></a>
                 </div>
-            </div>
+            </header>
+
+            <main class="dashboard-content">
 
             <?php if (empty($messages)): ?>
                 <div class="empty-state">
@@ -136,8 +144,9 @@ foreach ($messages as $item) {
                 </div>
                 <p class="form-note" style="margin-top: 15px;">"Reply" opens your mail application with the guest's address, subject, and quote ready to send.</p>
             <?php endif; ?>
+            </main>
         </div>
-    </main>
+    </div>
     <script src="../assets/js/script.js"></script>
 </body>
 </html>

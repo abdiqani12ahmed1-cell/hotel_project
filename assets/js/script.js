@@ -10,8 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Section: Elements
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mainNav = document.getElementById('mainNav');
-    const themeToggle = document.getElementById('themeToggle');
     const siteHeader = document.getElementById('siteHeader');
+
+    // Section: Sidebar Elements
+    const dashboardSidebar = document.getElementById('dashboardSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+    const sidebarToggleBtns = document.querySelectorAll('.sidebar-toggle-btn');
 
     // Section: Ensure dark mode class is synced with body
     if (localStorage.getItem('hotel-theme') === 'dark') {
@@ -19,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.add('dark-mode');
     }
 
-    // Section: Mobile Navigation Toggle
+    // Section: Mobile Website Navigation Toggle
     if (mobileMenuBtn && mainNav) {
         mobileMenuBtn.addEventListener('click', () => {
             const isOpen = mainNav.classList.toggle('open');
@@ -39,6 +44,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Section: Dashboard Sidebar Navigation Toggle (Mobile & Tablet)
+    function openDashboardSidebar() {
+        if (dashboardSidebar) {
+            dashboardSidebar.classList.add('open');
+        }
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.add('open');
+        }
+        document.body.classList.add('sidebar-open');
+    }
+
+    function closeDashboardSidebar() {
+        if (dashboardSidebar) {
+            dashboardSidebar.classList.remove('open');
+        }
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.remove('open');
+        }
+        document.body.classList.remove('sidebar-open');
+    }
+
+    if (sidebarToggleBtns.length) {
+        sidebarToggleBtns.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openDashboardSidebar();
+            });
+        });
+    }
+
+    if (sidebarCloseBtn) {
+        sidebarCloseBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeDashboardSidebar();
+        });
+    }
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', () => {
+            closeDashboardSidebar();
+        });
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dashboardSidebar && dashboardSidebar.classList.contains('open')) {
+            closeDashboardSidebar();
+        }
+    });
+
     // Section: Header Shadow on Scroll
     window.addEventListener('scroll', () => {
         if (siteHeader) {
@@ -54,9 +109,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const isDarkMode = document.documentElement.classList.contains('dark-mode') || document.body.classList.contains('dark-mode');
         
         themeToggles.forEach((toggle) => {
-            toggle.innerHTML = isDarkMode
-                ? '<i class="fa-solid fa-sun"></i>'
-                : '<i class="fa-solid fa-moon"></i>';
+            const icon = toggle.querySelector('i');
+            const labelText = toggle.querySelector('.theme-label-text');
+            
+            if (icon) {
+                icon.className = isDarkMode ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            } else {
+                toggle.innerHTML = isDarkMode
+                    ? '<i class="fa-solid fa-sun"></i>'
+                    : '<i class="fa-solid fa-moon"></i>';
+            }
+
+            if (labelText) {
+                labelText.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+            }
+
             toggle.setAttribute('aria-label', isDarkMode ? 'Switch to light mode' : 'Switch to dark mode');
             toggle.setAttribute('title', isDarkMode ? 'Switch to light mode' : 'Switch to dark mode');
         });
@@ -72,6 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 localStorage.setItem('hotel-theme', isDarkMode ? 'dark' : 'light');
                 updateThemeToggleUI();
+
+                // If reports page with chart.js is open, trigger chart re-render
+                if (typeof renderReportsCharts === 'function') {
+                    renderReportsCharts();
+                }
+                if (typeof renderDashboardCharts === 'function') {
+                    renderDashboardCharts();
+                }
             });
         });
     }
