@@ -9,7 +9,7 @@ requireRole(['customer']);
 $errors = [];
 $success = '';
 $selectedRoomId = filter_input(INPUT_GET, 'room_id', FILTER_VALIDATE_INT);
-$roomKey = strtolower(trim($_GET['room'] ?? ''));
+$roomKey = strtolower(trim((string) ($_GET['room'] ?? '')));
 
 // Section: Load selected room by ID or room type
 $room = null;
@@ -17,12 +17,19 @@ if ($selectedRoomId) {
     $roomQuery = $pdo->prepare('SELECT id, room_number, room_type, description, price, capacity, image, status FROM rooms WHERE id = :room_id LIMIT 1');
     $roomQuery->execute(['room_id' => $selectedRoomId]);
     $room = $roomQuery->fetch();
+    $selectedRoomId = $room['id'] ?? null;
+    if ($room) {
+        $roomKey = strtolower(trim((string) $room['room_type']));
+    }
 } elseif (in_array($roomKey, ['standard', 'deluxe', 'executive'], true)) {
     $roomType = ucfirst($roomKey);
     $roomQuery = $pdo->prepare('SELECT id, room_number, room_type, description, price, capacity, image, status FROM rooms WHERE room_type = :room_type AND status = :status ORDER BY room_number LIMIT 1');
     $roomQuery->execute(['room_type' => $roomType, 'status' => 'Available']);
     $room = $roomQuery->fetch();
     $selectedRoomId = $room['id'] ?? null;
+    if ($room) {
+        $roomKey = strtolower(trim((string) $room['room_type']));
+    }
 }
 
 // Section: Load available rooms for the form
@@ -199,7 +206,7 @@ require_once 'includes/navbar.php';
                 <!-- Form: Room reservation -->
                 <form action="booking.php" method="POST" class="auth-form">
                     <!-- Field: Room selection -->
-                    <div class="form-group"><label for="room_id">Choose Room</label><select name="room_id" id="room_id" required><option value="">Select a room</option><?php foreach ($availableRooms as $availableRoom): ?><option value="<?= (int) $availableRoom['id'] ?>" <?= ($selectedRoomId && (int) $selectedRoomId === (int) $availableRoom['id']) ? 'selected' : '' ?>><?= htmlspecialchars($availableRoom['room_type']) ?> - Room <?= htmlspecialchars($availableRoom['room_number']) ?> - $<?= number_format((float) $availableRoom['price'], 2) ?>/night</option><?php endforeach; ?></select></div>
+                    <div class="form-group"><label for="room_id">Choose Room</label><select name="room_id" id="room_id" required><option value="">Select a room</option><?php foreach ($availableRooms as $availableRoom): $availableRoomType = strtolower(trim((string) $availableRoom['room_type'])); $isSelected = ((int) ($selectedRoomId ?? 0) === (int) $availableRoom['id']) || (!empty($roomKey) && $availableRoomType === $roomKey); ?><option value="<?= (int) $availableRoom['id'] ?>" <?= $isSelected ? 'selected' : '' ?>><?= htmlspecialchars($availableRoom['room_type']) ?> - Room <?= htmlspecialchars($availableRoom['room_number']) ?> - $<?= number_format((float) $availableRoom['price'], 2) ?>/night</option><?php endforeach; ?></select></div>
 
                     <div class="form-two-columns">
                         <!-- Field: Check-in date -->

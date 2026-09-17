@@ -78,7 +78,7 @@ require_once 'includes/navbar.php';
                     <div class="room-card-body">
                         <div class="room-card-heading">
                             <h3>Standard Room</h3>
-                            <span class="room-price">$30 <small>/ night</small></span>
+                            <span class="room-price">$60 <small>/ night</small></span>
                         </div>
                         <p>Comfortable room for a relaxing and affordable stay.</p>
                         <div class="room-meta">
@@ -101,7 +101,7 @@ require_once 'includes/navbar.php';
                     <div class="room-card-body">
                         <div class="room-card-heading">
                             <h3>Deluxe Room</h3>
-                            <span class="room-price">$50 <small>/ night</small></span>
+                            <span class="room-price">$90 <small>/ night</small></span>
                         </div>
                         <p>More space, a beautiful view and extra comfort for your stay.</p>
                         <div class="room-meta">
@@ -125,7 +125,7 @@ require_once 'includes/navbar.php';
                     <div class="room-card-body">
                         <div class="room-card-heading">
                             <h3>Executive Room</h3>
-                            <span class="room-price">$80 <small>/ night</small></span>
+                            <span class="room-price">$120 <small>/ night</small></span>
                         </div>
                         <p>A premium room with a spacious interior and city view.</p>
                         <div class="room-meta">

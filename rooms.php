@@ -39,7 +39,7 @@ require_once 'includes/navbar.php';
                     <div class="full-room-content">
                         <div class="full-room-heading">
                             <div><span class="section-label">Affordable Comfort</span><h2>Standard Room</h2></div>
-                            <div class="large-room-price">$30 <small>/ night</small></div>
+                            <div class="large-room-price">$60 <small>/ night</small></div>
                         </div>
                         <p>A clean and comfortable room for guests who want a relaxing stay at an affordable price.</p>
                         <div class="full-room-features">
@@ -62,7 +62,7 @@ require_once 'includes/navbar.php';
                     <div class="full-room-content">
                         <div class="full-room-heading">
                             <div><span class="section-label">Extra Space</span><h2>Deluxe Room</h2></div>
-                            <div class="large-room-price">$50 <small>/ night</small></div>
+                            <div class="large-room-price">$90 <small>/ night</small></div>
                         </div>
                         <p>Enjoy more space, a beautiful view and extra facilities for a comfortable hotel experience.</p>
                         <div class="full-room-features">
@@ -86,7 +86,7 @@ require_once 'includes/navbar.php';
                     <div class="full-room-content">
                         <div class="full-room-heading">
                             <div><span class="section-label">Premium Experience</span><h2>Executive Room</h2></div>
-                            <div class="large-room-price">$80 <small>/ night</small></div>
+                            <div class="large-room-price">$120 <small>/ night</small></div>
                         </div>
                         <p>A spacious premium room with a city view, elegant interior and extra comfort for your stay.</p>
                         <div class="full-room-features">

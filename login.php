@@ -46,8 +46,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $userQuery->execute(['email' => $email]);
         $user = $userQuery->fetch();
 
-        // Check password and active status
-        if (!$user || $user['status'] !== 'active' || !password_verify($password, $user['password'])) {
+        // Check status before password verification so inactive accounts are not treated as wrong-password attempts
+        if (!$user) {
+            $roleAttempted = 'staff';
+            $attemptResult = recordFailedAttempt($pdo, $clientIp, $email, $roleAttempted);
+
+            if ($attemptResult['is_locked']) {
+                $errors[] = "Too many failed login attempts (3/3). This account has been timed out for 3 minutes. The administrator has been notified.";
+            } else {
+                $remaining = $attemptResult['remaining_attempts'];
+                $errors[] = "Email or password is incorrect. ({$remaining} " . ($remaining === 1 ? 'attempt' : 'attempts') . " remaining before a 3-minute lockout).";
+            }
+        } elseif ($user['status'] !== 'active') {
+            $errors[] = 'This account has been deactivated. Please contact the hotel administrator.';
+        } elseif (!password_verify($password, $user['password'])) {
             $roleAttempted = $user['role'] ?? 'staff';
             $attemptResult = recordFailedAttempt($pdo, $clientIp, $email, $roleAttempted);
 
