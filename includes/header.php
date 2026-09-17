@@ -26,7 +26,7 @@ $pageTitle = $pageTitle ?? 'Ocean View Hotel';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Section: Global stylesheet -->
-    <link rel="stylesheet" href="<?= htmlspecialchars($basePath) ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($basePath) ?>assets/css/style.css?v=20260917-hero">
 </head>
 <body>
     <!-- Section: Main website wrapper -->

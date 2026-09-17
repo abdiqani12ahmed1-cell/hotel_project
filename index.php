@@ -10,6 +10,12 @@ require_once 'includes/navbar.php';
 <main>
     <!-- Section: Hero banner -->
     <section class="hero-section">
+        <div class="hero-slideshow" data-hero-slideshow aria-hidden="true">
+            <img class="hero-slide is-active" src="assets/images/hero-lobby.jpg" alt="">
+            <img class="hero-slide" src="assets/images/rooms/standard-room.jpg" alt="">
+            <img class="hero-slide" src="assets/images/rooms/deluxe-room.jpg" alt="">
+            <img class="hero-slide" src="assets/images/rooms/executive-room.jpg" alt="">
+        </div>
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="hero-text">
@@ -77,7 +83,8 @@ require_once 'includes/navbar.php';
                         <p>Comfortable room for a relaxing and affordable stay.</p>
                         <div class="room-meta">
                             <span><i class="fa-solid fa-user-group"></i> 2 Guests</span>
-                            <span><i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+                            <span><i class="fa-solid fa-shower"></i> Bathroom</span>
+                            <span><i class="fa-solid fa-briefcase"></i> Work Desk</span>
                         </div>
                         <div class="room-actions">
                             <a href="room_details.php?room=standard" class="btn btn-small btn-outline">View Details</a>
@@ -99,7 +106,8 @@ require_once 'includes/navbar.php';
                         <p>More space, a beautiful view and extra comfort for your stay.</p>
                         <div class="room-meta">
                             <span><i class="fa-solid fa-user-group"></i> 2 Guests</span>
-                            <span><i class="fa-solid fa-snowflake"></i> A/C</span>
+                            <span><i class="fa-solid fa-couch"></i> Sofa</span>
+                            <span><i class="fa-solid fa-tv"></i> Smart TV</span>
                         </div>
                         <div class="room-actions">
                             <a href="room_details.php?room=deluxe" class="btn btn-small btn-outline">View Details</a>
@@ -122,7 +130,8 @@ require_once 'includes/navbar.php';
                         <p>A premium room with a spacious interior and city view.</p>
                         <div class="room-meta">
                             <span><i class="fa-solid fa-user-group"></i> 3 Guests</span>
-                            <span><i class="fa-solid fa-tv"></i> Smart TV</span>
+                            <span><i class="fa-solid fa-couch"></i> Living Area</span>
+                            <span><i class="fa-solid fa-mug-hot"></i> Breakfast</span>
                         </div>
                         <div class="room-actions">
                             <a href="room_details.php?room=executive" class="btn btn-small btn-outline">View Details</a>

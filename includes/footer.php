@@ -46,6 +46,6 @@
 </div>
 
 <!-- Section: Global JavaScript -->
-<script src="assets/js/script.js"></script>
+<script src="assets/js/script.js?v=20260917-hero"></script>
 </body>
 </html>

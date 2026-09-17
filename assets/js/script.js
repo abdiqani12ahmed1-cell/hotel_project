@@ -7,6 +7,47 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Section: Room detail photo viewer
+    const roomViewer = document.querySelector('[data-room-viewer]');
+    const roomSlidesElement = document.querySelector('[data-room-slides]');
+
+    if (roomViewer && roomSlidesElement) {
+        const roomSlides = JSON.parse(roomSlidesElement.textContent);
+        const roomPhoto = roomViewer.querySelector('[data-room-photo]');
+        const roomCaption = document.querySelector('[data-room-caption]');
+        const roomCounter = roomViewer.querySelector('[data-room-counter]');
+        let currentRoomSlide = 0;
+
+        function showRoomSlide(slideIndex) {
+            currentRoomSlide = (slideIndex + roomSlides.length) % roomSlides.length;
+            const slide = roomSlides[currentRoomSlide];
+            roomPhoto.src = slide.image;
+            roomPhoto.alt = slide.label;
+            roomCaption.textContent = slide.label;
+            roomCounter.textContent = `${currentRoomSlide + 1} / ${roomSlides.length}`;
+        }
+
+        roomViewer.querySelector('[data-room-previous]').addEventListener('click', () => {
+            showRoomSlide(currentRoomSlide - 1);
+        });
+
+        roomViewer.querySelector('[data-room-next]').addEventListener('click', () => {
+            showRoomSlide(currentRoomSlide + 1);
+        });
+    }
+
+    // Section: Slow homepage hero slideshow
+    const heroSlides = document.querySelectorAll('[data-hero-slideshow] .hero-slide');
+    if (heroSlides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let activeHeroSlide = 0;
+
+        window.setInterval(() => {
+            heroSlides[activeHeroSlide].classList.remove('is-active');
+            activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+            heroSlides[activeHeroSlide].classList.add('is-active');
+        }, 4500);
+    }
+
     // Section: Elements
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mainNav = document.getElementById('mainNav');

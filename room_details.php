@@ -12,7 +12,12 @@ $rooms = [
         'guests' => '2 Guests',
         'bed' => '1 King Bed',
         'description' => 'Our Standard Room is a clean and comfortable choice for guests who want a peaceful stay at an affordable price. It includes the essential facilities you need for a relaxing visit.',
-        'features' => ['Free Wi-Fi', 'Private Bathroom', 'Air Conditioning', 'Room Service', 'Clean Towels', 'Work Desk']
+        'features' => ['Free Wi-Fi', 'Private Bathroom', 'Hot Shower', 'Air Conditioning', 'Wardrobe', 'Work Desk', 'Room Service', 'Clean Towels'],
+        'gallery' => [
+            ['image' => 'assets/images/rooms/details/standard/bathroom.jpg', 'label' => 'Private Bathroom'],
+            ['image' => 'assets/images/rooms/details/standard/tv.jpg', 'label' => 'Room TV'],
+            ['image' => 'assets/images/rooms/details/standard/sofa.jpg', 'label' => 'Guest Seating']
+        ]
     ],
     'deluxe' => [
         'name' => 'Deluxe Room',
@@ -22,7 +27,12 @@ $rooms = [
         'guests' => '2 Guests',
         'bed' => '1 King Bed',
         'description' => 'The Deluxe Room gives you more space and extra comfort. It is a great choice for guests who want a beautiful view and a more enjoyable hotel experience.',
-        'features' => ['Free Wi-Fi', 'Air Conditioning', 'Smart TV', 'Private Bathroom', 'Room Service', 'City View']
+        'features' => ['Free Wi-Fi', 'Air Conditioning', 'Smart TV', 'Private Bathroom', 'Sofa Seating', 'Mini Fridge', 'Room Service', 'City View'],
+        'gallery' => [
+            ['image' => 'assets/images/rooms/details/deluxe/bathroom.jpg', 'label' => 'Deluxe Bathroom'],
+            ['image' => 'assets/images/rooms/details/deluxe/tv.jpg', 'label' => 'Smart TV'],
+            ['image' => 'assets/images/rooms/details/deluxe/sofa.jpg', 'label' => 'Sofa Seating']
+        ]
     ],
     'executive' => [
         'name' => 'Executive Room',
@@ -32,7 +42,12 @@ $rooms = [
         'guests' => '3 Guests',
         'bed' => '1 King Bed',
         'description' => 'The Executive Room offers a spacious interior, elegant design and a beautiful city view. It is suitable for guests who want a premium and comfortable stay.',
-        'features' => ['Free Wi-Fi', 'Air Conditioning', 'Smart TV', 'City View', 'Private Bathroom', 'Premium Room Service']
+        'features' => ['Free Wi-Fi', 'Air Conditioning', 'Smart TV', 'Living Area with Sofa', 'Private Bathroom', 'Mini Fridge', 'Breakfast Included', 'Premium Room Service'],
+        'gallery' => [
+            ['image' => 'assets/images/rooms/details/executive/bathroom.jpg', 'label' => 'Executive Bathroom'],
+            ['image' => 'assets/images/rooms/details/executive/tv.jpg', 'label' => 'Entertainment Area'],
+            ['image' => 'assets/images/rooms/details/executive/sofa.jpg', 'label' => 'Living Area']
+        ]
     ]
 ];
 
@@ -40,6 +55,10 @@ $rooms = [
 $roomKey = $_GET['room'] ?? 'standard';
 $room = $rooms[$roomKey] ?? $rooms['standard'];
 $pageTitle = $room['name'] . ' | Ocean View Hotel';
+$roomGallery = array_merge(
+    [['image' => $room['image'], 'label' => $room['name'] . ' Bedroom']],
+    $room['gallery']
+);
 
 // Section: Include reusable header and navigation
 require_once 'includes/header.php';
@@ -60,8 +79,19 @@ require_once 'includes/navbar.php';
     <section class="section-padding">
         <div class="container room-detail-layout">
             <div class="room-detail-image">
-                <img src="<?= htmlspecialchars($room['image']) ?>" alt="<?= htmlspecialchars($room['name']) ?>">
+                <div class="room-photo-viewer" data-room-viewer>
+                    <button class="room-photo-control room-photo-previous" type="button" data-room-previous aria-label="Show previous room photo">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <img class="room-photo-current" data-room-photo src="<?= htmlspecialchars($roomGallery[0]['image']) ?>" alt="<?= htmlspecialchars($roomGallery[0]['label']) ?>">
+                    <button class="room-photo-control room-photo-next" type="button" data-room-next aria-label="Show next room photo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <span class="room-photo-counter" data-room-counter>1 / <?= count($roomGallery) ?></span>
+                </div>
                 <span class="room-detail-price"><?= htmlspecialchars($room['price']) ?> <small>/ night</small></span>
+                <p class="room-photo-caption" data-room-caption><?= htmlspecialchars($roomGallery[0]['label']) ?></p>
+                <script type="application/json" data-room-slides><?= json_encode($roomGallery, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
             </div>
 
             <div class="room-detail-content">

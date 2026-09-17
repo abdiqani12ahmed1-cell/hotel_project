@@ -47,6 +47,8 @@ require_once 'includes/navbar.php';
                             <span><i class="fa-solid fa-bed"></i> 1 King Bed</span>
                             <span><i class="fa-solid fa-wifi"></i> Free Wi-Fi</span>
                             <span><i class="fa-solid fa-shower"></i> Private Bathroom</span>
+                            <span><i class="fa-solid fa-shirt"></i> Wardrobe</span>
+                            <span><i class="fa-solid fa-briefcase"></i> Work Desk</span>
                         </div>
                         <div class="room-actions"><a href="room_details.php?room=standard" class="btn btn-outline">View Details</a><a href="booking.php?room=standard" class="btn btn-primary">Book Now <i class="fa-regular fa-calendar-check"></i></a></div>
                     </div>
@@ -68,6 +70,8 @@ require_once 'includes/navbar.php';
                             <span><i class="fa-solid fa-bed"></i> 1 King Bed</span>
                             <span><i class="fa-solid fa-snowflake"></i> Air Conditioning</span>
                             <span><i class="fa-solid fa-tv"></i> Smart TV</span>
+                            <span><i class="fa-solid fa-shower"></i> Private Bathroom</span>
+                            <span><i class="fa-solid fa-couch"></i> Sofa Seating</span>
                         </div>
                         <div class="room-actions"><a href="room_details.php?room=deluxe" class="btn btn-outline">View Details</a><a href="booking.php?room=deluxe" class="btn btn-primary">Book Now <i class="fa-regular fa-calendar-check"></i></a></div>
                     </div>
@@ -90,6 +94,8 @@ require_once 'includes/navbar.php';
                             <span><i class="fa-solid fa-bed"></i> 1 King Bed</span>
                             <span><i class="fa-solid fa-city"></i> City View</span>
                             <span><i class="fa-solid fa-tv"></i> Smart TV</span>
+                            <span><i class="fa-solid fa-couch"></i> Living Area</span>
+                            <span><i class="fa-solid fa-mug-hot"></i> Breakfast Included</span>
                         </div>
                         <div class="room-actions"><a href="room_details.php?room=executive" class="btn btn-outline">View Details</a><a href="booking.php?room=executive" class="btn btn-primary">Book Now <i class="fa-regular fa-calendar-check"></i></a></div>
                     </div>
