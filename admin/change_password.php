@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form action="change_password.php" method="POST" class="auth-form">
+            <form action="change_password.php" method="POST" class="auth-form"><?= csrf_field() ?>
                 <div class="form-group">
                     <label for="current_password">Current Password</label>
                     <input type="password" id="current_password" name="current_password" required autocomplete="current-password">

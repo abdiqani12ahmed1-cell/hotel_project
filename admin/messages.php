@@ -126,7 +126,7 @@ foreach ($messages as $item) {
                                             <a href="<?= $mailtoLink ?>" class="btn btn-small btn-primary" title="Opens email client with pre-filled reply">
                                                 <i class="fa-solid fa-reply"></i> Reply
                                             </a>
-                                            <form action="messages.php" method="POST" class="inline-form" style="margin: 0;">
+                                            <form action="messages.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                 <input type="hidden" name="message_id" value="<?= (int) $item['id'] ?>">
                                                 <select name="status">
                                                     <option value="New" <?= $item['status'] === 'New' ? 'selected' : '' ?>>New</option>

@@ -155,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form action="edit_staff.php?id=<?= (int)$staff['id'] ?>" method="POST" class="auth-form">
+            <form action="edit_staff.php?id=<?= (int)$staff['id'] ?>" method="POST" class="auth-form"><?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int)$staff['id'] ?>">
 
                 <div class="form-group">

@@ -162,7 +162,7 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
 
   <h2><i class="fa-solid fa-concierge-bell" style="color:var(--gold,#c99a4a);margin-right:.5rem;font-size:1rem;"></i>Add Extra Service</h2>
   <p class="form-note">Add charges like room service, laundry, meals, or transport to a booking.</p>
-  <form action="payments.php" method="POST" class="auth-form">
+  <form action="payments.php" method="POST" class="auth-form"><?= csrf_field() ?>
     <input type="hidden" name="action" value="add_extra">
     <div class="form-group"><label for="extra_booking_id">Booking</label>
     <select name="extra_booking_id" id="extra_booking_id" required>
@@ -181,7 +181,7 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
   <hr class="section-div">
 
   <h2><i class="fa-solid fa-money-bill-wave" style="color:var(--gold,#c99a4a);margin-right:.5rem;font-size:1rem;"></i>Record Payment</h2>
-  <form action="payments.php" method="POST" class="auth-form">
+  <form action="payments.php" method="POST" class="auth-form"><?= csrf_field() ?>
     <input type="hidden" name="action" value="record_payment">
     <div class="form-group"><label for="booking_id">Booking</label>
     <select name="booking_id" id="booking_id" required>
@@ -238,7 +238,7 @@ body.dark-mode .billing-breakdown{background:rgba(255,255,255,.04);border-color:
   <td><?= htmlspecialchars($ex['description']) ?></td>
   <td><span class="extra-badge">$<?= number_format((float)$ex['amount'],2) ?></span></td>
   <td><?= date('M j, Y',strtotime($ex['added_at'])) ?></td>
-  <td><form action="payments.php" method="POST" onsubmit="return confirm('Remove this extra charge?');" style="display:inline;">
+  <td><form action="payments.php" method="POST" onsubmit="return confirm('Remove this extra charge?');" style="display:inline;"><?= csrf_field() ?>
     <input type="hidden" name="action" value="delete_extra">
     <input type="hidden" name="extra_id" value="<?= (int)$ex['id'] ?>">
     <button type="submit" class="del-btn" title="Remove"><i class="fa-solid fa-trash"></i></button>

@@ -179,7 +179,7 @@ foreach ($admins as $a) {
                                             </a>
 
                                             <!-- Status Quick Update Form -->
-                                            <form action="manage_admins.php" method="POST" class="inline-form" style="margin: 0;">
+                                            <form action="manage_admins.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="update_status">
                                                 <input type="hidden" name="admin_id" value="<?= (int) $adminUser['id'] ?>">
                                                 <select name="status">
@@ -190,7 +190,7 @@ foreach ($admins as $a) {
                                             </form>
 
                                             <!-- Delete Admin Button -->
-                                            <form action="manage_admins.php" method="POST" class="inline-form" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete admin <?= htmlspecialchars(addslashes($adminUser['full_name'])) ?>? This action cannot be undone.');">
+                                            <form action="manage_admins.php" method="POST" class="inline-form" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete admin <?= htmlspecialchars(addslashes($adminUser['full_name'])) ?>? This action cannot be undone.');"><?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="admin_id" value="<?= (int) $adminUser['id'] ?>">
                                                 <button type="submit" class="btn btn-small btn-danger-outline" title="Delete Admin">

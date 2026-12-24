@@ -82,7 +82,7 @@ foreach ($alerts as $a) {
                         <i class="fa-solid fa-moon"></i>
                     </button>
                     <?php if ($unreadCount > 0): ?>
-                        <form action="security_alerts.php" method="POST" style="margin: 0;">
+                        <form action="security_alerts.php" method="POST" style="margin: 0;"><?= csrf_field() ?>
                             <input type="hidden" name="action" value="mark_all_read">
                             <button type="submit" class="btn btn-outline"><i class="fa-solid fa-check-double"></i> Mark All as Read</button>
                         </form>
@@ -127,7 +127,7 @@ foreach ($alerts as $a) {
                                         </span>
                                     </td>
                                     <td>
-                                        <form action="security_alerts.php" method="POST" class="inline-form" style="margin: 0;">
+                                        <form action="security_alerts.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                             <input type="hidden" name="action" value="unlock_account">
                                             <input type="hidden" name="email" value="<?= htmlspecialchars($lockout['email']) ?>">
                                             <button type="submit" class="btn btn-small btn-primary" title="Unlock account immediately">
@@ -183,7 +183,7 @@ foreach ($alerts as $a) {
                                     </td>
                                     <td>
                                         <?php if ($item['status'] === 'unread'): ?>
-                                            <form action="security_alerts.php" method="POST" class="inline-form" style="margin: 0;">
+                                            <form action="security_alerts.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="mark_read">
                                                 <input type="hidden" name="alert_id" value="<?= (int)$item['id'] ?>">
                                                 <button type="submit" class="btn btn-small btn-outline" title="Mark as Read">

@@ -23,8 +23,8 @@ if ($selectedRoomId) {
     }
 } elseif (in_array($roomKey, ['standard', 'deluxe', 'executive'], true)) {
     $roomType = ucfirst($roomKey);
-    $roomQuery = $pdo->prepare('SELECT id, room_number, room_type, description, price, capacity, image, status FROM rooms WHERE room_type = :room_type AND status = :status ORDER BY room_number LIMIT 1');
-    $roomQuery->execute(['room_type' => $roomType, 'status' => 'Available']);
+    $roomQuery = $pdo->prepare('SELECT id, room_number, room_type, description, price, capacity, image, status FROM rooms WHERE room_type = :room_type AND status <> :status ORDER BY room_number LIMIT 1');
+    $roomQuery->execute(['room_type' => $roomType, 'status' => 'Maintenance']);
     $room = $roomQuery->fetch();
     $selectedRoomId = $room['id'] ?? null;
     if ($room) {
@@ -33,7 +33,7 @@ if ($selectedRoomId) {
 }
 
 // Section: Load available rooms for the form
-$roomsQuery = $pdo->query("SELECT id, room_number, room_type, price, capacity, image FROM rooms WHERE status = 'Available' ORDER BY price ASC");
+$roomsQuery = $pdo->query("SELECT id, room_number, room_type, price, capacity, image FROM rooms WHERE status <> 'Maintenance' ORDER BY price ASC");
 $availableRooms = $roomsQuery->fetchAll();
 
 // Section: Ensure phone and special_requests columns exist on bookings table
@@ -77,6 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$checkInDate || !$checkOutDate || $checkInDate->format('Y-m-d') !== $checkIn || $checkOutDate->format('Y-m-d') !== $checkOut) {
         $errors[] = 'Please select valid check-in and check-out dates.';
+    } elseif ($checkIn < date('Y-m-d')) {
+        $errors[] = 'Check-in date cannot be in the past.';
     } elseif ($checkOutDate <= $checkInDate) {
         $errors[] = 'Check-out date must be after check-in date.';
     }
@@ -93,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!$room) {
             $errors[] = 'The selected room could not be found.';
-        } elseif ($room['status'] !== 'Available') {
+        } elseif ($room['status'] === 'Maintenance') {
             $errors[] = 'This room is currently ' . strtolower($room['status']) . ' and not available for booking.';
         } elseif ($guests > (int) $room['capacity']) {
             $errors[] = 'The selected room cannot accommodate that many guests.';
@@ -204,7 +206,7 @@ require_once 'includes/navbar.php';
                 <?php if (!empty($errors)): ?><div class="form-alert error-alert"><?php foreach ($errors as $error): ?><p><?= htmlspecialchars($error) ?></p><?php endforeach; ?></div><?php endif; ?>
 
                 <!-- Form: Room reservation -->
-                <form action="booking.php" method="POST" class="auth-form">
+                <form action="booking.php" method="POST" class="auth-form"><?= csrf_field() ?>
                     <!-- Field: Room selection -->
                     <div class="form-group"><label for="room_id">Choose Room</label><select name="room_id" id="room_id" required><option value="">Select a room</option><?php foreach ($availableRooms as $availableRoom): $availableRoomType = strtolower(trim((string) $availableRoom['room_type'])); $isSelected = ((int) ($selectedRoomId ?? 0) === (int) $availableRoom['id']) || (!empty($roomKey) && $availableRoomType === $roomKey); ?><option value="<?= (int) $availableRoom['id'] ?>" <?= $isSelected ? 'selected' : '' ?>><?= htmlspecialchars($availableRoom['room_type']) ?> - Room <?= htmlspecialchars($availableRoom['room_number']) ?> - $<?= number_format((float) $availableRoom['price'], 2) ?>/night</option><?php endforeach; ?></select></div>
 

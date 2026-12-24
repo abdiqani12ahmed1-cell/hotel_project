@@ -234,7 +234,7 @@ $checkoutsDueCount = count($checkoutsDueList);
                                         <div class="action-buttons-wrap">
                                             <?php if ($isCheckoutDue): ?>
                                                 <!-- One-Click Check Out & Empty Room Button -->
-                                                <form action="manage_bookings.php" method="POST" class="inline-form" style="margin: 0;">
+                                                <form action="manage_bookings.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                     <input type="hidden" name="action" value="checkout">
                                                     <input type="hidden" name="booking_id" value="<?= (int) $booking['id'] ?>">
                                                     <button class="btn btn-small btn-primary" type="submit" title="Mark Check-Out Done & Free Room">
@@ -244,7 +244,7 @@ $checkoutsDueCount = count($checkoutsDueList);
                                             <?php endif; ?>
 
                                             <!-- Status Update Selector -->
-                                            <form action="manage_bookings.php" method="POST" class="inline-form" style="margin: 0;">
+                                            <form action="manage_bookings.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="update_status">
                                                 <input type="hidden" name="booking_id" value="<?= (int) $booking['id'] ?>">
                                                 <select name="status">

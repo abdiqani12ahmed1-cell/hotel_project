@@ -211,7 +211,7 @@ foreach ($staff as $m) {
 
                                             <?php if ($isLocked): ?>
                                                 <!-- Quick Unlock Button -->
-                                                <form action="manage_staff.php" method="POST" class="inline-form" style="margin: 0;">
+                                                <form action="manage_staff.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                     <input type="hidden" name="action" value="unlock">
                                                     <input type="hidden" name="email" value="<?= htmlspecialchars($member['email']) ?>">
                                                     <button class="btn btn-small btn-primary" type="submit" title="Unlock Account Now">
@@ -221,7 +221,7 @@ foreach ($staff as $m) {
                                             <?php endif; ?>
 
                                             <!-- Status Quick Update Form -->
-                                            <form action="manage_staff.php" method="POST" class="inline-form" style="margin: 0;">
+                                            <form action="manage_staff.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="update_status">
                                                 <input type="hidden" name="staff_id" value="<?= (int)$member['id'] ?>">
                                                 <select name="status">
@@ -232,7 +232,7 @@ foreach ($staff as $m) {
                                             </form>
 
                                             <!-- Delete Button -->
-                                            <form action="manage_staff.php" method="POST" class="inline-form" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete staff member <?= htmlspecialchars(addslashes($member['full_name'])) ?>? This action cannot be undone.');">
+                                            <form action="manage_staff.php" method="POST" class="inline-form" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete staff member <?= htmlspecialchars(addslashes($member['full_name'])) ?>? This action cannot be undone.');"><?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="staff_id" value="<?= (int)$member['id'] ?>">
                                                 <button type="submit" class="btn btn-small btn-danger-outline" title="Delete Staff Member">
