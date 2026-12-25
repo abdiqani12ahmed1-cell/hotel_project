@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form action="create_admin.php" method="POST" class="auth-form">
+            <form action="create_admin.php" method="POST" class="auth-form"><?= csrf_field() ?>
                 <div class="form-group"><label for="full_name">Full Name</label><input type="text" name="full_name" id="full_name" required></div>
                 <div class="form-group"><label for="email">Email Address</label><input type="email" name="email" id="email" required></div>
                 <div class="form-group"><label for="phone">Phone</label><input type="text" name="phone" id="phone"></div>

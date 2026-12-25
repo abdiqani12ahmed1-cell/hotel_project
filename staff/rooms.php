@@ -164,7 +164,7 @@ foreach ($rooms as $r) {
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <form action="rooms.php" method="POST" class="inline-form" style="margin: 0;">
+                                        <form action="rooms.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                             <input type="hidden" name="room_id" value="<?= (int) $room['id'] ?>">
                                             <select name="status">
                                                 <option value="Available" <?= $room['status'] === 'Available' ? 'selected' : '' ?>>Available (Empty)</option>

@@ -128,6 +128,7 @@ require_once 'includes/navbar.php';
                 <!-- Section: Display Google sign-in errors -->
                 <?php if (isset($_GET['google_error'])):
                     $googleErrorMessages = [
+                        'link' => 'This email already has a password account. Please log in with your password.',
                         'role' => 'That Google account belongs to a staff or admin login. Please use the password form below.',
                         'inactive' => 'This account has been deactivated. Please contact the hotel.',
                         'state' => 'Your Google sign-in session expired. Please try again.',
@@ -156,7 +157,7 @@ require_once 'includes/navbar.php';
                 <?php endif; ?>
 
                 <!-- Form: User login -->
-                <form action="login.php" method="POST" class="auth-form">
+                <form action="login.php" method="POST" class="auth-form"><?= csrf_field() ?>
                     <!-- Field: Email address -->
                     <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>" required autocomplete="email"></div>
 

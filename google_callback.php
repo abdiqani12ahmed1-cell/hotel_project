@@ -64,7 +64,7 @@ curl_close($profileCurl);
 
 $profile = json_decode((string) $profileResponse, true);
 
-if (empty($profile['email']) || empty($profile['sub'])) {
+if (empty($profile['email']) || empty($profile['sub']) || empty($profile['email_verified'])) {
     header('Location: login.php?google_error=profile');
     exit;
 }
@@ -78,9 +78,10 @@ $lookupQuery = $pdo->prepare(
     'SELECT id, full_name, email, role, status, google_id
      FROM users
      WHERE google_id = :google_id OR email = :email
+     ORDER BY (google_id <=> :google_id_first) DESC
      LIMIT 1'
 );
-$lookupQuery->execute(['google_id' => $googleId, 'email' => $email]);
+$lookupQuery->execute(['google_id' => $googleId, 'email' => $email, 'google_id_first' => $googleId]);
 $user = $lookupQuery->fetch();
 
 if ($user) {
@@ -96,10 +97,10 @@ if ($user) {
         exit;
     }
 
-    // Section: Link this Google account if the user previously registered with a password
-    if (empty($user['google_id'])) {
-        $linkQuery = $pdo->prepare('UPDATE users SET google_id = :google_id WHERE id = :id');
-        $linkQuery->execute(['google_id' => $googleId, 'id' => $user['id']]);
+    // Section: Never auto-link to a password account, because its email was never verified
+    if ($user['google_id'] !== $googleId) {
+        header('Location: login.php?google_error=link');
+        exit;
     }
 
     $userId = (int) $user['id'];

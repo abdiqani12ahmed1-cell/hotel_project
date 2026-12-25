@@ -166,7 +166,7 @@ foreach ($rooms as $r) {
             <div class="management-grid">
                 <div class="auth-card">
                     <h2>Add Room</h2>
-                    <form action="manage_rooms.php" method="POST" class="auth-form">
+                    <form action="manage_rooms.php" method="POST" class="auth-form"><?= csrf_field() ?>
                         <input type="hidden" name="action" value="add_room">
                         <div class="form-group">
                             <label for="room_number">Room Number</label>
@@ -237,7 +237,7 @@ foreach ($rooms as $r) {
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <form action="manage_rooms.php" method="POST" class="inline-form" style="margin: 0;">
+                                        <form action="manage_rooms.php" method="POST" class="inline-form" style="margin: 0;"><?= csrf_field() ?>
                                             <input type="hidden" name="action" value="update_status">
                                             <input type="hidden" name="room_id" value="<?= (int) $room['id'] ?>">
                                             <select name="status">

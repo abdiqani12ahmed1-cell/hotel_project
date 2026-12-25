@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form action="reset_user_password.php?id=<?= (int) $targetUser['id'] ?>" method="POST" class="auth-form">
+            <form action="reset_user_password.php?id=<?= (int) $targetUser['id'] ?>" method="POST" class="auth-form"><?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int) $targetUser['id'] ?>">
                 <div class="form-group">
                     <label for="new_password">New Password</label>

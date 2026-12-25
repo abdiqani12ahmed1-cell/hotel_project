@@ -180,7 +180,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form action="edit_admin.php?id=<?= (int)$targetAdmin['id'] ?>" method="POST" class="auth-form">
+            <form action="edit_admin.php?id=<?= (int)$targetAdmin['id'] ?>" method="POST" class="auth-form"><?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int)$targetAdmin['id'] ?>">
 
                 <div class="form-group">

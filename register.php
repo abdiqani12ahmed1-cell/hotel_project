@@ -65,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'email' => $oldData['email'],
             'phone' => $oldData['phone'],
             'password' => $hashedPassword,
-            'role' => 'customer'
+            'link' => 'This email already has a password account. Please log in with your password.',
+                        'role' => 'customer'
         ]);
 
         // Section: Redirect after successful registration
@@ -129,7 +130,7 @@ require_once 'includes/navbar.php';
                 <div class="auth-divider"><span>or register with email</span></div>
 
                 <!-- Form: Customer registration -->
-                <form action="register.php" method="POST" class="auth-form">
+                <form action="register.php" method="POST" class="auth-form"><?= csrf_field() ?>
                     <!-- Field: Full name -->
                     <div class="form-group"><label for="full_name">Full Name</label><input type="text" id="full_name" name="full_name" value="<?= htmlspecialchars($oldData['full_name']) ?>" required></div>
 

@@ -14,6 +14,19 @@ function requireRole(array $allowedRoles): void
         exit;
     }
 
+    // Section: Re-check the account in the database (deactivated users lose access at once)
+    global $pdo;
+    $check = $pdo->prepare('SELECT role, status FROM users WHERE id = :id LIMIT 1');
+    $check->execute(['id' => $_SESSION['user_id']]);
+    $account = $check->fetch();
+    if (!$account || $account['status'] !== 'active') {
+        $_SESSION = [];
+        session_destroy();
+        header('Location: ' . $redirectPrefix . 'login.php');
+        exit;
+    }
+    $_SESSION['role'] = $account['role'];
+
     // Section: Check whether the current role is allowed
     if (!in_array($_SESSION['role'], $allowedRoles, true)) {
         header('Location: ' . $redirectPrefix . 'unauthorized.php');
